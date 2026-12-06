@@ -135,7 +135,7 @@ fpr=\$(gpg --show-keys --with-colons /tmp/stridelabs.asc | awk -F: '/^fpr:/ { pr
 echo "== importing key \$fpr =="
 pacman-key --add /tmp/stridelabs.asc
 pacman-key --lsign-key "\$fpr"
-cat >>/etc/pacman.conf <<CONF
+cat >>/etc/pacman.conf <<'CONF'
 
 [${repo_name}]
 SigLevel = Required DatabaseRequired
