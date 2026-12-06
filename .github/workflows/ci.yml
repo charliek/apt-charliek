@@ -93,3 +93,42 @@ jobs:
 
       - name: Local docker smoke test
         run: ./scripts/verify.sh --local --pkg hello
+
+  fixture-publish-arch:
+    name: arch fixture publish + smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Stage Arch fixture into arch-stage/
+        run: |
+          mkdir -p arch-stage/x86_64
+          cp fixtures/hello-0.0.1-1-x86_64.pkg.tar.zst arch-stage/x86_64/
+
+      - name: Run publish-arch.sh in FIXTURE_MODE
+        env:
+          FIXTURE_MODE: "1"
+        run: ./scripts/publish-arch.sh
+
+      - name: Assert Arch metadata and signatures exist
+        run: |
+          set -e
+          for arch in x86_64 aarch64; do
+            for ext in db db.sig db.tar.gz db.tar.gz.sig files files.sig files.tar.gz files.tar.gz.sig; do
+              test -f "arch-out/${arch}/stridelabs.${ext}" || { echo "missing arch-out/${arch}/stridelabs.${ext}"; exit 1; }
+              test ! -L "arch-out/${arch}/stridelabs.${ext}" || { echo "unexpected symlink arch-out/${arch}/stridelabs.${ext}"; exit 1; }
+            done
+          done
+          test -f arch-out/x86_64/hello-0.0.1-1-x86_64.pkg.tar.zst.sig || { echo "missing package sig"; exit 1; }
+          test -f pubkey.asc || { echo "missing pubkey.asc"; exit 1; }
+
+      - name: Verify Arch db signature against fixture pubkey
+        run: |
+          export GNUPGHOME=$(mktemp -d)
+          chmod 700 "$GNUPGHOME"
+          gpg --import pubkey.asc
+          gpg --verify arch-out/x86_64/stridelabs.db.sig arch-out/x86_64/stridelabs.db
+          gpg --verify arch-out/x86_64/hello-0.0.1-1-x86_64.pkg.tar.zst.sig arch-out/x86_64/hello-0.0.1-1-x86_64.pkg.tar.zst
+
+      - name: Local Arch docker smoke test
+        run: ./scripts/verify-arch.sh --local --pkg hello

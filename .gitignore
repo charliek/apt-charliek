@@ -23,9 +23,11 @@ __pycache__/
 # Docs build output
 site-build/
 
-# Local apt-publish workspace (regenerated every run; the bucket is the source of truth)
+# Local apt/arch publish workspaces (regenerated every run; buckets are source of truth)
 pool/
 dists/
+arch-stage/
+arch-out/
 .tmp/
 .cache/
 

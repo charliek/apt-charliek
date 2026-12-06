@@ -54,6 +54,8 @@ EOF
 mkdir -p fixtures
 nfpm pkg --config "$work/nfpm.yaml" --packager deb \
 	--target fixtures/hello_0.0.1_amd64.deb
+nfpm pkg --config "$work/nfpm.yaml" --packager archlinux \
+	--target fixtures/hello-0.0.1-1-x86_64.pkg.tar.zst
 
-echo "==> wrote fixtures/hello_0.0.1_amd64.deb"
-ls -l fixtures/hello_0.0.1_amd64.deb
+echo "==> wrote fixtures/hello_0.0.1_amd64.deb and fixtures/hello-0.0.1-1-x86_64.pkg.tar.zst"
+ls -l fixtures/hello_0.0.1_amd64.deb fixtures/hello-0.0.1-1-x86_64.pkg.tar.zst

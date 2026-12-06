@@ -12,15 +12,29 @@ origin: charliek
 label: charliek apt repo
 description: "Debian/Ubuntu apt repository for charliek open-source projects"
 
+arch:
+  repo_name: stridelabs
+  bucket: gs://pkgs.stridelabs.ai
+  prefix: arch
+  architectures: [x86_64, aarch64]
+
 packages:
   - name: prox
     repo: charliek/prox
     glob: "prox_*.deb"
     include_prerelease: false
+    arch:
+      glob: "prox-[0-9]*.pkg.tar.zst"
+      # Pending first Arch-enabled release; remove optional once prox ships .pkg.tar.zst.
+      optional: true
   - name: envsecrets
     repo: charliek/envsecrets
     glob: "envsecrets_*.deb"
     include_prerelease: false
+    arch:
+      glob: "envsecrets-[0-9]*.pkg.tar.zst"
+      # Pending first Arch-enabled release; remove optional once envsecrets ships .pkg.tar.zst.
+      optional: true
   - name: shed-server
     repo: charliek/shed
     glob: "shed-server_*.deb"
@@ -29,10 +43,18 @@ packages:
     repo: charliek/roost
     glob: "roost_*.deb"
     include_prerelease: false
+    arch:
+      glob: "roost-[0-9]*.pkg.tar.zst"
+      # Pending first Arch-enabled release; remove optional once roost ships .pkg.tar.zst.
+      optional: true
   - name: strix
     repo: charliek/strix
     glob: "strix_*.deb"
     include_prerelease: false
+    arch:
+      glob: "strix-[0-9]*.pkg.tar.zst"
+      # Pending first Arch-enabled release; remove optional once strix ships .pkg.tar.zst.
+      optional: true
   - name: codelens
     repo: charliek/codelens
     glob: "codelens_*.deb"
@@ -49,10 +71,18 @@ packages:
     repo: charliek/craze
     glob: "craze_*.deb"
     include_prerelease: false
+    arch:
+      glob: "craze-[0-9]*.pkg.tar.zst"
+      # Pending first Arch-enabled release; remove optional once craze ships .pkg.tar.zst.
+      optional: true
   - name: parcel
     repo: charliek/parcel
     glob: "parcel_*.deb"
     include_prerelease: false
+    arch:
+      glob: "parcel-[0-9]*.pkg.tar.zst"
+      # Pending first Arch-enabled release; remove optional once parcel ships .pkg.tar.zst.
+      optional: true
     # Only the CLI's semver releases (vX.Y.Z, release-cli.yml) are GitHub
     # Releases with .debs; the server's date-tagged image releases
     # (vYYYY.MM.DD) create none, so they never shadow a CLI release here.
