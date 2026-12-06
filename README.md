@@ -21,6 +21,28 @@ Then install one or more packages:
 sudo apt install prox
 ```
 
+### Arch Linux / Omarchy (`pkgs.stridelabs.ai`)
+
+Add the signed pacman repository once (packages opt in via `arch:` in `packages.yaml`):
+
+```bash
+curl -fsSL https://pkgs.stridelabs.ai/pubkey.asc | sudo pacman-key --add -
+FPR=$(curl -fsSL https://pkgs.stridelabs.ai/pubkey.asc | gpg --show-keys --with-colons | awk -F: '/^fpr:/ { print $10; exit }')
+sudo pacman-key --lsign-key "$FPR"
+sudo tee -a /etc/pacman.conf >/dev/null <<'EOF'
+
+[stridelabs]
+Server = https://pkgs.stridelabs.ai/arch/$arch
+EOF
+sudo pacman -Sy
+```
+
+Then install packages (and receive automatic updates via `omarchy update` / `pacman -Syu`):
+
+```bash
+omarchy pkg add roost craze   # or: sudo pacman -S roost craze
+```
+
 ## Packages
 
 | Package | Status | Description |

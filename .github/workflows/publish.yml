@@ -76,3 +76,40 @@ jobs:
       - name: Smoke test (storage URL — Cloudflare-independent)
         run: |
           ./scripts/verify.sh --url https://storage.googleapis.com/apt.stridelabs.ai
+
+  publish-arch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Log dispatch context
+        run: |
+          echo "event_name           = ${{ github.event_name }}"
+          echo "payload.package      = ${{ github.event.client_payload.package }}"
+          echo "payload.tag          = ${{ github.event.client_payload.tag }}"
+          echo "input.package        = ${{ github.event.inputs.package }}"
+
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SA_EMAIL }}
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - name: Collect Arch packages from GitHub releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PKG_FILTER: ${{ github.event.inputs.package }}
+        run: ./scripts/collect-arch.sh
+
+      - name: Publish Arch repo to GCS
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+          APT_SIGNING_KEY_FPR: ${{ secrets.APT_SIGNING_KEY_FPR }}
+        run: ./scripts/publish-arch.sh
+
+      - name: Smoke test Arch repo (storage URL — Cloudflare-independent)
+        run: |
+          ./scripts/verify-arch.sh --url https://storage.googleapis.com/pkgs.stridelabs.ai

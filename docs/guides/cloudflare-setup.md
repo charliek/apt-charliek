@@ -75,3 +75,27 @@ curl -I    https://apt.stridelabs.ai/pool/main/p/prox/prox_1.4.0_amd64.deb | gre
 ```
 
 (Adjust the path once a real prox version is published.)
+
+## Arch / Omarchy (`pkgs.stridelabs.ai`)
+
+The Arch pacman repository (`gs://pkgs.stridelabs.ai`) follows the exact same CNAME + SSL/TLS Full setup (`pkgs` → `c.storage.googleapis.com`, Proxied), with two Cache Rules:
+
+### Rule 1: bypass cache for Arch (and future APT) metadata
+
+| Field | Value |
+|---|---|
+| Rule name | pkgs-stridelabs metadata bypass |
+| Custom filter | `(http.host eq "pkgs.stridelabs.ai" and (starts_with(http.request.uri.path, "/apt/dists/") or (starts_with(http.request.uri.path, "/arch/") and not (http.request.uri.path contains ".pkg.tar."))))` |
+| Cache eligibility | Bypass cache |
+
+### Rule 2: long-cache immutable packages
+
+| Field | Value |
+|---|---|
+| Rule name | pkgs-stridelabs packages cache |
+| Custom filter | `(http.host eq "pkgs.stridelabs.ai" and (starts_with(http.request.uri.path, "/apt/pool/") or (starts_with(http.request.uri.path, "/arch/") and http.request.uri.path contains ".pkg.tar.")))` |
+| Cache eligibility | Eligible for cache |
+| Edge TTL | 1 month |
+| Browser TTL | 1 month |
+
+`scripts/publish-arch.sh` also stamps `Cache-Control: no-cache` on every `*.db*` and `*.files*` upload as belt-and-suspenders.

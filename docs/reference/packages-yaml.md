@@ -12,6 +12,7 @@
 | `origin` | string | `charliek` | `Origin:` field in the `Release` file. |
 | `label` | string | `charliek apt repo` | `Label:` field in the `Release` file. |
 | `description` | string | (empty) | `Description:` field in the `Release` file. |
+| `arch` | object | optional | Arch pacman repository settings (`repo_name`, `bucket`, `prefix`, `architectures`). |
 | `packages` | list | required | Per-package entries; see below. |
 
 ## Per-package fields
@@ -22,6 +23,8 @@
 | `repo` | string | yes | GitHub `<owner>/<repo>` to fetch releases from. |
 | `glob` | string | no | Asset filename pattern. Default `<name>_*.deb`. Any standard glob works. |
 | `include_prerelease` | bool | no | Default `false`. When `false`, releases marked as pre-release in GitHub are skipped. |
+| `optional` | bool | no | Default `false`. When `true`, missing `.deb` assets warn and skip instead of failing the publish. |
+| `arch` | object | no | Opts the package into the Arch pacman repository (`pkgs.stridelabs.ai`). Supports `glob` (default `<name>-[0-9]*.pkg.tar.zst`) and `optional` (default `false`). Packages without `arch:` are skipped by `collect-arch.sh`. |
 
 ## Example
 
