@@ -32,7 +32,7 @@ sudo pacman-key --lsign-key "$FPR"
 printf '[stridelabs]\nServer = https://pkgs.stridelabs.ai/arch/$arch\n' | \
   sudo tee /etc/pacman.d/stridelabs.conf >/dev/null
 grep -qxF 'Include = /etc/pacman.d/stridelabs.conf' /etc/pacman.conf || \
-  echo 'Include = /etc/pacman.d/stridelabs.conf' | sudo tee -a /etc/pacman.conf >/dev/null
+  printf '\nInclude = /etc/pacman.d/stridelabs.conf\n' | sudo tee -a /etc/pacman.conf >/dev/null
 ```
 
 The repository section lives in its own file and `pacman.conf` gets a single `Include` line, so running the block again changes nothing. The block doesn't sync: each install path below syncs with a full upgrade, because Arch doesn't support refreshing the package list (`-Sy`) and then installing on top of packages that weren't upgraded.
@@ -43,7 +43,7 @@ Then install packages. On **Omarchy**:
 omarchy update && omarchy pkg add roost craze
 ```
 
-Use `omarchy update` rather than `pacman -Syu`: Omarchy blocks a direct `pacman -Syu` that would upgrade packages. Later `omarchy update` runs keep the packages current.
+Use `omarchy update` rather than `pacman -Syu`: Omarchy blocks a direct `pacman -Syu` that would upgrade packages. Answer yes when it asks to continue. If you cancel, `omarchy update` still exits successfully without syncing, and `omarchy pkg add` then fails with `target not found`. Later `omarchy update` runs keep the packages current.
 
 On **plain Arch**:
 
@@ -62,7 +62,7 @@ printf '%s\n' \
   '# Re-add the stridelabs repository after Omarchy rewrites /etc/pacman.conf.' \
   "LINE='Include = /etc/pacman.d/stridelabs.conf'" \
   '[[ -r /etc/pacman.d/stridelabs.conf ]] || exit 0' \
-  'grep -qxF "$LINE" /etc/pacman.conf || echo "$LINE" | sudo tee -a /etc/pacman.conf >/dev/null' \
+  'grep -qxF "$LINE" /etc/pacman.conf || printf "\n%s\n" "$LINE" | sudo tee -a /etc/pacman.conf >/dev/null' \
   > ~/.config/omarchy/hooks/pre-refresh-pacman.d/stridelabs
 ```
 
