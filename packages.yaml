@@ -25,8 +25,6 @@ packages:
     include_prerelease: false
     arch:
       glob: "prox-[0-9]*.pkg.tar.zst"
-      # Pending first Arch-enabled release; remove optional once prox ships .pkg.tar.zst.
-      optional: true
   - name: envsecrets
     repo: charliek/envsecrets
     glob: "envsecrets_*.deb"
@@ -86,12 +84,9 @@ packages:
     include_prerelease: false
     arch:
       glob: "wren-[0-9]*.pkg.tar.zst"
-      # Pending first Arch-enabled release; remove optional once wren ships .pkg.tar.zst.
-      optional: true
     # GUI app (iced). release.yml builds wren_<version>_{amd64,arm64}.deb and
     # wren-<version>-1-{x86_64,aarch64}.pkg.tar.zst with nfpm and dispatches
-    # event_type=publish with package=wren once the release is published. No
-    # releases yet, which collect-debs.sh and collect-arch.sh skip.
+    # event_type=publish with package=wren once the release is published.
   - name: cadence-desktop
     repo: stridelabs-ai/cadence-desktop
     glob: "cadence-desktop_*.deb"

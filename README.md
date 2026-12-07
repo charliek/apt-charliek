@@ -81,7 +81,7 @@ Omarchy clears its cached `sudo` credentials before running hooks, so the hook a
 | [`craze`](https://github.com/charliek/craze) | ✓ published | Terminal UI that drives Cursor and Grok coding agents over ACP |
 | [`strix`](https://github.com/charliek/strix) | ✓ published | Terminal UI for staging changes, viewing diffs and reviewing branches |
 | [`parcel`](https://github.com/charliek/parcel) | ✓ published | CLI for Parcel: publish HTML pages to private, sandboxed links (agents use it too) |
-| [`wren`](https://github.com/charliek/wren) | ◷ pending first release | Desktop app for structured Markdown notes (iced GUI; macOS ships as a DMG) |
+| [`wren`](https://github.com/charliek/wren) | ✓ published | Desktop app for structured Markdown notes (iced GUI; macOS ships as a DMG) |
 | [`cadence-desktop`](https://github.com/stridelabs-ai/cadence-desktop) | ◷ pending first release | Menu bar and tray app for [Cadence](https://cadence.stridelabs.ai), training plans for runners (closed source, binaries only; amd64 only; macOS ships as a DMG) |
 
 Tracked packages live in [`packages.yaml`](packages.yaml). Status reflects whether the source project's release pipeline ships a `.deb` yet.
