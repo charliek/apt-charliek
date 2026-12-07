@@ -45,8 +45,6 @@ packages:
     include_prerelease: false
     arch:
       glob: "roost-[0-9]*.pkg.tar.zst"
-      # Pending first Arch-enabled release; remove optional once roost ships .pkg.tar.zst.
-      optional: true
   - name: strix
     repo: charliek/strix
     glob: "strix_*.deb"
@@ -73,8 +71,6 @@ packages:
     include_prerelease: false
     arch:
       glob: "craze-[0-9]*.pkg.tar.zst"
-      # Pending first Arch-enabled release; remove optional once craze ships .pkg.tar.zst.
-      optional: true
   - name: parcel
     repo: charliek/parcel
     glob: "parcel_*.deb"
@@ -90,9 +86,14 @@ packages:
     repo: charliek/wren
     glob: "wren_*.deb"
     include_prerelease: false
-    # GUI app (iced). release.yml builds wren_<version>_{amd64,arm64}.deb with
-    # nfpm and dispatches event_type=publish with package=wren once the
-    # release is published. No releases yet, which collect-debs.sh skips.
+    arch:
+      glob: "wren-[0-9]*.pkg.tar.zst"
+      # Pending first Arch-enabled release; remove optional once wren ships .pkg.tar.zst.
+      optional: true
+    # GUI app (iced). release.yml builds wren_<version>_{amd64,arm64}.deb and
+    # wren-<version>-1-{x86_64,aarch64}.pkg.tar.zst with nfpm and dispatches
+    # event_type=publish with package=wren once the release is published. No
+    # releases yet, which collect-debs.sh and collect-arch.sh skip.
   - name: cadence-desktop
     repo: stridelabs-ai/cadence-desktop
     glob: "cadence-desktop_*.deb"
