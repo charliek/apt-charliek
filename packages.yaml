@@ -31,8 +31,6 @@ packages:
     include_prerelease: false
     arch:
       glob: "envsecrets-[0-9]*.pkg.tar.zst"
-      # Pending first Arch-enabled release; remove optional once envsecrets ships .pkg.tar.zst.
-      optional: true
   - name: shed-server
     repo: charliek/shed
     glob: "shed-server_*.deb"
