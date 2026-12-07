@@ -94,9 +94,9 @@ Tracked packages live in [`packages.yaml`](packages.yaml). Status reflects wheth
 
 ## Supported platforms
 
-- **Architectures**: `amd64`, `arm64`
-- **Distros**: Pop!_OS 24.04, Ubuntu 24.04+ (Debian 12 likely works for CLI-only packages but isn't tested)
-- **Out of scope**: Ubuntu 22.04 LTS and earlier, Fedora/openSUSE/Arch (no `rpm` channel today)
+- **apt** (`apt.stridelabs.ai`): Pop!_OS 24.04, Ubuntu 24.04+ (Debian 12 likely works for CLI-only packages but isn't tested); `amd64`, `arm64`
+- **pacman** (`pkgs.stridelabs.ai`): Arch Linux and Omarchy; `x86_64`, `aarch64`. Only packages with an `arch:` block in `packages.yaml` are published there.
+- **Out of scope**: Ubuntu 22.04 LTS and earlier, Fedora/openSUSE (no `rpm` channel today)
 
 ## Direct `.deb` download (no apt repo)
 
