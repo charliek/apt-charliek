@@ -68,8 +68,6 @@ printf '%s\n' \
 
 Omarchy clears its cached `sudo` credentials before running hooks, so the hook asks for your password when it re-adds the line.
 
-**Migrating from the earlier instructions.** If you added `[stridelabs]` directly to `/etc/pacman.conf` with the previous `tee -a` block, delete that section, then run the setup block above. Otherwise every pacman command prints `error: could not register 'stridelabs' database (database already registered)`.
-
 ## Packages
 
 | Package | Status | Description |
