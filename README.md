@@ -43,7 +43,7 @@ Then install packages. On **Omarchy**:
 omarchy update && omarchy pkg add roost craze
 ```
 
-Use `omarchy update` rather than `pacman -Syu`: Omarchy blocks a direct `pacman -Syu` that would upgrade packages. Answer yes when it asks to continue. If you cancel, `omarchy update` still exits successfully without syncing, and `omarchy pkg add` then fails with `target not found`. Later `omarchy update` runs keep the packages current.
+Use `omarchy update` rather than `pacman -Syu`: Omarchy blocks a direct `pacman -Syu` that would upgrade packages. Answer yes when it asks to continue. Cancelling still exits successfully, so the `&&` doesn't stop `omarchy pkg add`, which installs without syncing. It fails with `target not found` on a first setup, but if an earlier sync cached the stridelabs database it installs from that without the system upgrade. If you cancelled, run `omarchy update` again. Later `omarchy update` runs keep the packages current.
 
 On **plain Arch**:
 
