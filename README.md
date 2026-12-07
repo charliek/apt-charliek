@@ -23,25 +23,50 @@ sudo apt install prox
 
 ### Arch Linux / Omarchy (`pkgs.stridelabs.ai`)
 
-Add the signed pacman repository once (packages opt in via `arch:` in `packages.yaml`):
+Add the signed pacman repository once (packages opt in via `arch:` in `packages.yaml`). This step is the same on Omarchy and plain Arch:
 
 ```bash
 curl -fsSL https://pkgs.stridelabs.ai/pubkey.asc | sudo pacman-key --add -
 FPR=$(curl -fsSL https://pkgs.stridelabs.ai/pubkey.asc | gpg --show-keys --with-colons | awk -F: '/^fpr:/ { print $10; exit }')
 sudo pacman-key --lsign-key "$FPR"
-sudo tee -a /etc/pacman.conf >/dev/null <<'EOF'
-
-[stridelabs]
-Server = https://pkgs.stridelabs.ai/arch/$arch
-EOF
-sudo pacman -Sy
+printf '[stridelabs]\nServer = https://pkgs.stridelabs.ai/arch/$arch\n' | \
+  sudo tee /etc/pacman.d/stridelabs.conf >/dev/null
+grep -qxF 'Include = /etc/pacman.d/stridelabs.conf' /etc/pacman.conf || \
+  printf '\nInclude = /etc/pacman.d/stridelabs.conf\n' | sudo tee -a /etc/pacman.conf >/dev/null
 ```
 
-Then install packages (and receive automatic updates via `omarchy update` / `pacman -Syu`):
+The repository section lives in its own file and `pacman.conf` gets a single `Include` line, so running the block again changes nothing. The block doesn't sync: each install path below syncs with a full upgrade, because Arch doesn't support refreshing the package list (`-Sy`) and then installing on top of packages that weren't upgraded.
+
+Then install packages. On **Omarchy**:
 
 ```bash
-omarchy pkg add roost craze   # or: sudo pacman -S roost craze
+omarchy update && omarchy pkg add roost craze
 ```
+
+Use `omarchy update` rather than `pacman -Syu`: Omarchy blocks a direct `pacman -Syu` that would upgrade packages. Answer yes when it asks to continue. Cancelling still exits successfully, so the `&&` doesn't stop `omarchy pkg add`, which installs without syncing. It fails with `target not found` on a first setup, but if an earlier sync cached the stridelabs database it installs from that without the system upgrade. If you cancelled, run `omarchy update` again. Later `omarchy update` runs keep the packages current.
+
+On **plain Arch**:
+
+```bash
+sudo pacman -Syu roost craze
+```
+
+Later `sudo pacman -Syu` runs pick up new releases.
+
+**Omarchy: keep the repository across channel changes.** Switching Omarchy channels, or running `omarchy refresh pacman`, replaces `/etc/pacman.conf` with Omarchy's template. That drops the `Include` line, and the packages stop getting updates without any error. Omarchy runs `pre-refresh-pacman` hooks right after it rewrites the file, so add one that puts the line back:
+
+```bash
+mkdir -p ~/.config/omarchy/hooks/pre-refresh-pacman.d
+printf '%s\n' \
+  '#!/bin/bash' \
+  '# Re-add the stridelabs repository after Omarchy rewrites /etc/pacman.conf.' \
+  "LINE='Include = /etc/pacman.d/stridelabs.conf'" \
+  '[[ -r /etc/pacman.d/stridelabs.conf ]] || exit 0' \
+  'grep -qxF "$LINE" /etc/pacman.conf || printf "\n%s\n" "$LINE" | sudo tee -a /etc/pacman.conf >/dev/null' \
+  > ~/.config/omarchy/hooks/pre-refresh-pacman.d/stridelabs
+```
+
+Omarchy clears its cached `sudo` credentials before running hooks, so the hook asks for your password when it re-adds the line.
 
 ## Packages
 
@@ -54,8 +79,9 @@ omarchy pkg add roost craze   # or: sudo pacman -S roost craze
 | [`codelens`](https://github.com/charliek/codelens) | ✓ published | Analyze JVM codebases (Java & Kotlin) — classes, methods, handlers, and more (ships JDK 21+ server JAR alongside the Go CLI) |
 | [`shed-desktop`](https://github.com/charliek/shed-desktop) | ◷ pending first release | GTK4/libadwaita Linux desktop client for [shed](https://github.com/charliek/shed) (ships the `shedctl` CLI too; macOS ships as a DMG) |
 | [`craze`](https://github.com/charliek/craze) | ✓ published | Terminal UI that drives Cursor and Grok coding agents over ACP |
+| [`strix`](https://github.com/charliek/strix) | ✓ published | Terminal UI for staging changes, viewing diffs and reviewing branches |
 | [`parcel`](https://github.com/charliek/parcel) | ✓ published | CLI for Parcel: publish HTML pages to private, sandboxed links (agents use it too) |
-| [`wren`](https://github.com/charliek/wren) | ◷ pending first release | Desktop app for structured Markdown notes (iced GUI; macOS ships as a DMG) |
+| [`wren`](https://github.com/charliek/wren) | ✓ published | Desktop app for structured Markdown notes (iced GUI; macOS ships as a DMG) |
 | [`cadence-desktop`](https://github.com/stridelabs-ai/cadence-desktop) | ◷ pending first release | Menu bar and tray app for [Cadence](https://cadence.stridelabs.ai), training plans for runners (closed source, binaries only; amd64 only; macOS ships as a DMG) |
 
 Tracked packages live in [`packages.yaml`](packages.yaml). Status reflects whether the source project's release pipeline ships a `.deb` yet.
