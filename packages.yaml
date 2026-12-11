@@ -53,9 +53,6 @@ packages:
     include_prerelease: false
     arch:
       glob: "codelens-[0-9]*.pkg.tar.zst"
-      # Pending first Arch-enabled release (charliek/codelens#60 adds the
-      # package); remove optional once codelens ships .pkg.tar.zst.
-      optional: true
   - name: shed-desktop
     repo: charliek/shed
     glob: "shed-desktop_*.deb"
