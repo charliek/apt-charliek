@@ -90,7 +90,7 @@ Tracked packages live in [`packages.yaml`](packages.yaml). Status reflects wheth
 
 `wren` is a GUI application too — after `sudo apt install wren`, launch it from your desktop's app menu (or run `wren`).
 
-`cadence-desktop` is a tray app (amd64/x86_64 only) — after `sudo apt install cadence-desktop` (or `omarchy pkg add cadence-desktop` / `sudo pacman -Syu cadence-desktop` on Arch/Omarchy), launch Cadence from your desktop's app menu (or run `cadence-desktop`); it lives in the panel's tray. On GNOME the tray needs the AppIndicator extension, which Ubuntu enables by default.
+`cadence-desktop` is a tray app (amd64/x86_64 only) — after `sudo apt install cadence-desktop` (or `omarchy update && omarchy pkg add cadence-desktop` on Omarchy, `sudo pacman -Syu cadence-desktop` on plain Arch), launch Cadence from your desktop's app menu (or run `cadence-desktop`); it lives in the panel's tray. On GNOME the tray needs the AppIndicator extension, which Ubuntu enables by default.
 
 ## Supported platforms
 
