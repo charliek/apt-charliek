@@ -89,10 +89,14 @@ packages:
     repo: stridelabs-ai/cadence-desktop
     glob: "cadence-desktop_*.deb"
     include_prerelease: false
+    arch:
+      glob: "cadence-desktop-[0-9]*.pkg.tar.zst"
+      # Pending first Arch-enabled release; remove optional once cadence-desktop ships .pkg.tar.zst.
+      optional: true
     # Menu bar / tray app for Cadence (iced + ksni). Closed source: a private
-    # repo's release workflow builds cadence-desktop_<version>_amd64.deb with
-    # nfpm, publishes it to the public stridelabs-ai/cadence-desktop releases
-    # repo, then dispatches event_type=publish with package=cadence-desktop.
-    # amd64 only for now (an empty arm64 Packages is fine). Its vX.Y.Z-rcN
-    # tags are GitHub prereleases, skipped here. No releases yet, which
-    # collect-debs.sh skips.
+    # repo's release workflow builds cadence-desktop_<version>_amd64.deb and
+    # cadence-desktop-<version>-1-x86_64.pkg.tar.zst with nfpm, publishes them
+    # to the public stridelabs-ai/cadence-desktop releases repo, then dispatches
+    # event_type=publish with package=cadence-desktop. amd64/x86_64 only for now
+    # (empty arm64/aarch64 indexes are fine). Its vX.Y.Z-rcN tags are GitHub
+    # prereleases, skipped here.
