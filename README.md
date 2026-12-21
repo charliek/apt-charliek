@@ -82,7 +82,7 @@ Omarchy clears its cached `sudo` credentials before running hooks, so the hook a
 | [`strix`](https://github.com/charliek/strix) | ✓ published | Terminal UI for staging changes, viewing diffs and reviewing branches |
 | [`parcel`](https://github.com/charliek/parcel) | ✓ published | CLI for Parcel: publish HTML pages to private, sandboxed links (agents use it too) |
 | [`wren`](https://github.com/charliek/wren) | ✓ published | Desktop app for structured Markdown notes (iced GUI; macOS ships as a DMG) |
-| [`cadence-desktop`](https://github.com/stridelabs-ai/cadence-desktop) | ✓ published | Menu bar and tray app for [Cadence](https://cadence.stridelabs.ai), training plans for runners (closed source, binaries only; amd64/x86_64 only; Arch package from its next release; macOS ships as a DMG) |
+| [`cadence-desktop`](https://github.com/stridelabs-ai/cadence-desktop) | ✓ published | Menu bar and tray app for [Cadence](https://cadence.stridelabs.ai), training plans for runners (closed source, binaries only; amd64/x86_64 only; macOS ships as a DMG) |
 
 Tracked packages live in [`packages.yaml`](packages.yaml). Status reflects whether the source project's release pipeline ships a `.deb` yet.
 
@@ -90,7 +90,7 @@ Tracked packages live in [`packages.yaml`](packages.yaml). Status reflects wheth
 
 `wren` is a GUI application too — after `sudo apt install wren`, launch it from your desktop's app menu (or run `wren`).
 
-`cadence-desktop` is a tray app (amd64 only; Arch/Omarchy x86_64 package pending its next release) — after `sudo apt install cadence-desktop`, launch Cadence from your desktop's app menu (or run `cadence-desktop`); it lives in the panel's tray. On GNOME the tray needs the AppIndicator extension, which Ubuntu enables by default.
+`cadence-desktop` is a tray app (amd64/x86_64 only) — after `sudo apt install cadence-desktop` (or `omarchy pkg add cadence-desktop` / `sudo pacman -Syu cadence-desktop` on Arch/Omarchy), launch Cadence from your desktop's app menu (or run `cadence-desktop`); it lives in the panel's tray. On GNOME the tray needs the AppIndicator extension, which Ubuntu enables by default.
 
 ## Supported platforms
 
