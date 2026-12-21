@@ -91,8 +91,6 @@ packages:
     include_prerelease: false
     arch:
       glob: "cadence-desktop-[0-9]*.pkg.tar.zst"
-      # Pending first Arch-enabled release; remove optional once cadence-desktop ships .pkg.tar.zst.
-      optional: true
     # Menu bar / tray app for Cadence (iced + ksni). Closed source: a private
     # repo's release workflow builds cadence-desktop_<version>_amd64.deb and
     # cadence-desktop-<version>-1-x86_64.pkg.tar.zst with nfpm, publishes them
