@@ -83,6 +83,7 @@ Omarchy clears its cached `sudo` credentials before running hooks, so the hook a
 | [`parcel`](https://github.com/charliek/parcel) | ✓ published | CLI for Parcel: publish HTML pages to private, sandboxed links (agents use it too) |
 | [`wren`](https://github.com/charliek/wren) | ✓ published | Desktop app for structured Markdown notes (iced GUI; macOS ships as a DMG) |
 | [`cadence-desktop`](https://github.com/stridelabs-ai/cadence-desktop) | ✓ published | Menu bar and tray app for [Cadence](https://cadence.stridelabs.ai), training plans for runners (closed source, binaries only; amd64/x86_64 only; macOS ships as a DMG) |
+| [`aluco`](https://github.com/stridelabs-ai/aluco) | ◷ pending first release | Desktop window and command for the skills that coding agents use: see, switch and update them |
 
 Tracked packages live in [`packages.yaml`](packages.yaml). Status reflects whether the source project's release pipeline ships a `.deb` yet.
 
@@ -91,6 +92,8 @@ Tracked packages live in [`packages.yaml`](packages.yaml). Status reflects wheth
 `wren` is a GUI application too — after `sudo apt install wren`, launch it from your desktop's app menu (or run `wren`).
 
 `cadence-desktop` is a tray app (amd64/x86_64 only) — after `sudo apt install cadence-desktop` (or `omarchy update && omarchy pkg add cadence-desktop` on Omarchy, `sudo pacman -Syu cadence-desktop` on plain Arch), launch Cadence from your desktop's app menu (or run `cadence-desktop`); it lives in the panel's tray. On GNOME the tray needs the AppIndicator extension, which Ubuntu enables by default.
+
+`aluco` is both — after `sudo apt install aluco` (or `omarchy update && omarchy pkg add aluco` on Omarchy, `sudo pacman -Syu aluco` on plain Arch), launch Aluco from your desktop's app menu, or run `aluco` in a terminal.
 
 ## Supported platforms
 

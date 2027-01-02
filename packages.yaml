@@ -98,3 +98,13 @@ packages:
     # event_type=publish with package=cadence-desktop. amd64/x86_64 only for now
     # (empty arm64/aarch64 indexes are fine). Its vX.Y.Z-rcN tags are GitHub
     # prereleases, skipped here.
+  - name: aluco
+    repo: stridelabs-ai/aluco
+    glob: "aluco_*.deb"
+    include_prerelease: false
+    arch:
+      glob: "aluco-[0-9]*.pkg.tar.zst"
+    # Desktop window and command (Blood). release.yml builds
+    # aluco_<version>_{amd64,arm64}.deb and
+    # aluco-<version>-1-{x86_64,aarch64}.pkg.tar.zst with nfpm, and dispatches
+    # event_type=publish with package=aluco once the release is published.
