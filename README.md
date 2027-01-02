@@ -93,7 +93,7 @@ Tracked packages live in [`packages.yaml`](packages.yaml). Status reflects wheth
 
 `cadence-desktop` is a tray app (amd64/x86_64 only) — after `sudo apt install cadence-desktop` (or `omarchy update && omarchy pkg add cadence-desktop` on Omarchy, `sudo pacman -Syu cadence-desktop` on plain Arch), launch Cadence from your desktop's app menu (or run `cadence-desktop`); it lives in the panel's tray. On GNOME the tray needs the AppIndicator extension, which Ubuntu enables by default.
 
-`aluco` is both — after `sudo apt install aluco` (or `omarchy update && omarchy pkg add aluco` on Omarchy, `sudo pacman -Syu aluco` on plain Arch), launch Aluco from your desktop's app menu, or run `aluco` in a terminal.
+`aluco` is both — after `sudo apt install aluco` (or `omarchy update && omarchy pkg add aluco` on Omarchy, `sudo pacman -Syu aluco` on plain Arch), launch Aluco from your desktop's app menu or with `aluco app`. `aluco --help` lists what the command does.
 
 ## Supported platforms
 
